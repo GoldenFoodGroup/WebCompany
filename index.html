@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực Phẩm Vàng | Golden Food</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            line-height:1.6;
+            color:#333;
+        }
+
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:auto;
+        }
+
+        header{
+            background:linear-gradient(135deg,#ffb400,#ff8c00);
+            color:white;
+            padding:20px 0;
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .logo span{
+            color:#fff8dc;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:25px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#fff8dc;
+        }
+
+        .hero{
+            background:url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1600') center/cover;
+            height:85vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            color:white;
+            position:relative;
+        }
+
+        .hero::before{
+            content:'';
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.55);
+        }
+
+        .hero-content{
+            position:relative;
+            z-index:2;
+            max-width:800px;
+            padding:20px;
+        }
+
+        .hero h1{
+            font-size:52px;
+            margin-bottom:20px;
+        }
+
+        .hero p{
+            font-size:22px;
+            margin-bottom:30px;
+        }
+
+        .btn{
+            display:inline-block;
+            background:#ffb400;
+            color:white;
+            padding:14px 30px;
+            text-decoration:none;
+            border-radius:30px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#ff8c00;
+        }
+
+        section{
+            padding:80px 0;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:50px;
+        }
+
+        .section-title h2{
+            font-size:38px;
+            color:#ff8c00;
+        }
+
+        .section-title p{
+            color:#666;
+        }
+
+        .about{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:40px;
+            align-items:center;
+        }
+
+        .about img{
+            width:100%;
+            border-radius:15px;
+        }
+
+        .about-text h3{
+            color:#ff8c00;
+            margin-bottom:15px;
+            font-size:28px;
+        }
+
+        .products{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+        }
+
+        .product-card{
+            background:white;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .product-card:hover{
+            transform:translateY(-8px);
+        }
+
+        .product-card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+        }
+
+        .product-content{
+            padding:20px;
+        }
+
+        .product-content h3{
+            color:#ff8c00;
+            margin-bottom:10px;
+        }
+
+        .features{
+            background:#f8f8f8;
+        }
+
+        .feature-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        .feature-box{
+            background:white;
+            padding:30px;
+            text-align:center;
+            border-radius:12px;
+            box-shadow:0 5px 10px rgba(0,0,0,0.08);
+        }
+
+        .feature-box h3{
+            color:#ff8c00;
+            margin:15px 0;
+        }
+
+        .contact{
+            background:#222;
+            color:white;
+        }
+
+        .contact-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:40px;
+        }
+
+        .contact-form input,
+        .contact-form textarea{
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border:none;
+            border-radius:5px;
+        }
+
+        .contact-form button{
+            background:#ffb400;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        footer{
+            background:#111;
+            color:#ccc;
+            text-align:center;
+            padding:20px;
+        }
+
+        @media(max-width:768px){
+
+            nav{
+                flex-direction:column;
+                gap:15px;
+            }
+
+            nav ul{
+                flex-wrap:wrap;
+                justify-content:center;
+            }
+
+            .hero h1{
+                font-size:38px;
+            }
+
+            .about,
+            .contact-grid{
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">🐾 Thực Phẩm Vàng <span>| Golden Food</span></div>
+
+            <ul>
+                <li><a href="#gioithieu">Giới thiệu</a></li>
+                <li><a href="#sanpham">Sản phẩm</a></li>
+                <li><a href="#loinhat">Lợi thế</a></li>
+                <li><a href="#lienhe">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Thực Phẩm Vàng - Golden Food</h1>
+        <p>
+            Chuyên sản xuất và phân phối thức ăn dinh dưỡng cao cấp
+            dành cho chó và mèo trên toàn quốc.
+        </p>
+        <a href="#sanpham" class="btn">Khám Phá Sản Phẩm</a>
+    </div>
+</section>
+
+<section id="gioithieu">
+    <div class="container">
+        <div class="section-title">
+            <h2>Giới Thiệu Công Ty</h2>
+            <p>Đồng hành cùng sức khỏe thú cưng Việt Nam</p>
+        </div>
+
+        <div class="about">
+            <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1000" alt="Chó và mèo">
+
+            <div class="about-text">
+                <h3>Golden Food</h3>
+                <p>
+                    Thực Phẩm Vàng (Golden Food) là doanh nghiệp chuyên sản xuất,
+                    phân phối và bán lẻ các dòng thức ăn dinh dưỡng dành cho chó và mèo.
+                </p>
+
+                <p>
+                    Chúng tôi cam kết mang đến những sản phẩm chất lượng cao,
+                    nguồn nguyên liệu an toàn, giàu dinh dưỡng và phù hợp với
+                    từng giai đoạn phát triển của thú cưng.
+                </p>
+
+                <p>
+                    Với hệ thống phân phối rộng khắp, Golden Food đang từng bước
+                    trở thành thương hiệu thực phẩm thú cưng được tin dùng tại Việt Nam.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="sanpham">
+    <div class="container">
+        <div class="section-title">
+            <h2>Sản Phẩm Nổi Bật</h2>
+            <p>Dinh dưỡng toàn diện cho thú cưng</p>
+        </div>
+
+        <div class="products">
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=800">
+                <div class="product-content">
+                    <h3>Thức Ăn Cho Chó</h3>
+                    <p>
+                        Công thức giàu protein, vitamin và khoáng chất giúp chó
+                        phát triển khỏe mạnh và năng động.
+                    </p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?w=800">
+                <div class="product-content">
+                    <h3>Thức Ăn Cho Mèo</h3>
+                    <p>
+                        Bổ sung taurine và dưỡng chất thiết yếu hỗ trợ hệ miễn dịch
+                        và sức khỏe toàn diện cho mèo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=800">
+                <div class="product-content">
+                    <h3>Bánh Thưởng & Snack</h3>
+                    <p>
+                        Các sản phẩm thưởng thơm ngon giúp huấn luyện và tăng sự
+                        gắn kết giữa chủ nuôi và thú cưng.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="features" id="loinhat">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Tại Sao Chọn Golden Food?</h2>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-box">
+                <h3>🌾 Nguyên Liệu Tự Nhiên</h3>
+                <p>
+                    Tuyển chọn nguyên liệu chất lượng cao,
+                    an toàn và giàu dinh dưỡng.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h3>🏭 Công Nghệ Hiện Đại</h3>
+                <p>
+                    Quy trình sản xuất đạt tiêu chuẩn chất lượng,
+                    đảm bảo vệ sinh và độ an toàn thực phẩm.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h3>🚚 Phân Phối Toàn Quốc</h3>
+                <p>
+                    Hệ thống đại lý và bán lẻ phủ rộng khắp các tỉnh thành.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h3>❤️ Chăm Sóc Thú Cưng</h3>
+                <p>
+                    Luôn đặt sức khỏe và hạnh phúc của thú cưng lên hàng đầu.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="contact" id="lienhe">
+    <div class="container">
+
+        <div class="section-title">
+            <h2 style="color:#ffb400">Liên Hệ Với Chúng Tôi</h2>
+        </div>
+
+        <div class="contact-grid">
+
+            <div>
+                <h3>Thông Tin Liên Hệ</h3>
+                <br>
+                <p>🏢 Công ty TNHH Thực Phẩm Vàng (Golden Food)</p>
+                <p>📍 TP. Hồ Chí Minh, Việt Nam</p>
+                <p>📞 0900 123 456</p>
+                <p>✉️ info@goldenfood.vn</p>
+                <p>🌐 www.goldenfood.vn</p>
+            </div>
+
+            <div class="contact-form">
+                <input type="text" placeholder="Họ và tên">
+                <input type="email" placeholder="Email">
+                <textarea rows="5" placeholder="Nội dung liên hệ"></textarea>
+                <button>Gửi Liên Hệ</button>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>
+        © 2026 Thực Phẩm Vàng (Golden Food). Tất cả quyền được bảo lưu.
+    </p>
+</footer>
+
+</body>
+</html>
